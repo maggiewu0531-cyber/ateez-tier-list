@@ -1,0 +1,185 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ATEEZ Song Tier List</title>
+<style>
+:root {
+  --purple:#b99add;
+  --light:#f5effb;
+  --ink:#51465e;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;padding:22px 14px 45px;
+  font-family:-apple-system,BlinkMacSystemFont,"Arial",sans-serif;
+  color:var(--ink);
+  background:linear-gradient(145deg,#faf7ff,#eee4fa);
+}
+header{text-align:center;margin:18px auto 28px}
+header .small{letter-spacing:4px;font-size:11px;color:#a18ab9}
+h1{font-size:34px;letter-spacing:3px;margin:9px 0}
+.subtitle{font-size:13px;color:#9b8ca9}
+.panel{
+  max-width:900px;margin:auto;background:#ffffffc9;
+  border:1px solid #e7dcf2;border-radius:20px;
+  padding:14px;box-shadow:0 8px 25px #9b7bb51c;
+}
+.tools{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+input{
+  flex:1;min-width:130px;padding:11px 13px;
+  border:1px solid #e2d6ee;border-radius:12px;
+  background:white;font-size:14px;color:var(--ink);
+}
+button{
+  border:0;border-radius:12px;padding:10px 14px;
+  background:#e9def5;color:#69557f;font-weight:600;
+}
+.tier{
+  display:grid;grid-template-columns:76px 1fr;
+  min-height:94px;margin:9px 0;border:1px solid #eadff3;
+  border-radius:13px;overflow:hidden;background:#fff;
+}
+.tier-label{
+  display:flex;align-items:center;justify-content:center;
+  font-size:27px;font-weight:800;color:#645475;
+}
+.s{background:#e7cce8}.a{background:#e6d9f5}
+.b{background:#e3e2f6}.c{background:#e6edf6}
+.d{background:#f2e6ee}.f{background:#eee9e8}
+.drop{
+  display:flex;align-content:flex-start;align-items:flex-start;
+  flex-wrap:wrap;gap:7px;padding:10px;min-width:0;
+}
+.song{
+  background:#f7f2fb;border:1px solid #e7d9f2;
+  border-radius:9px;padding:9px 11px;font-size:12px;
+  color:#625373;cursor:grab;user-select:none;
+  touch-action:pan-y;
+}
+.song:active{opacity:.6}
+.song.selected{outline:2px solid #b99add}
+.drop.over{background:#f5edfc}
+#pool{min-height:90px}
+.pool-title{font-size:13px;font-weight:700;margin:19px 4px 9px}
+.hint{font-size:11px;color:#a194ad;margin:8px 3px 0}
+footer{text-align:center;font-size:11px;color:#a394b0;margin-top:24px}
+@media(max-width:480px){
+ body{padding:14px 9px 35px}
+ h1{font-size:28px}
+ .tier{grid-template-columns:55px 1fr;min-height:85px}
+ .tier-label{font-size:23px}
+ .song{font-size:11px;padding:8px}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="small">✨ THE WORLD OF ATEEZ ✨</div>
+ <h1>ATEEZ TIER LIST</h1>
+ <div class="subtitle">Rank your favorite ATEEZ songs ♡</div>
+</header>
+
+<main class="panel">
+ <div class="tools">
+  <input id="search" placeholder="🔍 搜尋歌曲..." oninput="filterSongs()">
+  <button onclick="resetAll()">重新排名</button>
+ </div>
+
+ <div id="tiers">
+  <div class="tier" data-tier="S"><div class="tier-label s">S</div><div class="drop"></div></div>
+  <div class="tier" data-tier="A"><div class="tier-label a">A</div><div class="drop"></div></div>
+  <div class="tier" data-tier="B"><div class="tier-label b">B</div><div class="drop"></div></div>
+  <div class="tier" data-tier="C"><div class="tier-label c">C</div><div class="drop"></div></div>
+  <div class="tier" data-tier="D"><div class="tier-label d">D</div><div class="drop"></div></div>
+  <div class="tier" data-tier="F"><div class="tier-label f">F</div><div class="drop"></div></div>
+ </div>
+
+ <div class="pool-title">♡ UNRANKED SONGS</div>
+ <div class="drop" id="pool"></div>
+ <div class="hint">電腦：拖曳歌曲到排名區。手機：點歌曲，再點想放入的排名區。</div>
+</main>
+<footer>MADE WITH LOVE FOR ATINY 💜</footer>
+
+<script>
+const songs=[
+"Pirate King","Treasure","Say My Name","HALA HALA",
+"Wave","Aurora","Wonderland","Answer","Precious",
+"Inception","Thanxx","Fireworks (I'm The One)",
+"Deja Vu","Eternal Sunshine","Turbulence","The Real",
+"Guerrilla","Cyberpunk","Halazia","Bouncy",
+"Crazy Form","Arriba","Silver Light","WORK",
+"Ice On My Teeth","Lemon Drop","In Your Fantasy",
+"Utopia","Take Me Home","Dazzling Light"
+];
+
+const pool=document.getElementById("pool");
+let selected=null;
+let dragged=null;
+
+function makeSong(name){
+ const el=document.createElement("div");
+ el.className="song";
+ el.textContent=name;
+ el.draggable=true;
+ el.dataset.name=name;
+ el.addEventListener("click",()=>{
+   if(selected===el){
+     el.classList.remove("selected");selected=null;return;
+   }
+   if(selected)selected.classList.remove("selected");
+   selected=el;el.classList.add("selected");
+ });
+ el.addEventListener("dragstart",()=>{
+   dragged=el;
+ });
+ el.addEventListener("dragend",()=>{dragged=null});
+ return el;
+}
+
+songs.forEach(name=>pool.appendChild(makeSong(name)));
+
+document.querySelectorAll(".drop").forEach(zone=>{
+ zone.addEventListener("dragover",e=>{
+   e.preventDefault();zone.classList.add("over");
+ });
+ zone.addEventListener("dragleave",()=>zone.classList.remove("over"));
+ zone.addEventListener("drop",e=>{
+   e.preventDefault();zone.classList.remove("over");
+   if(dragged)zone.appendChild(dragged);
+ });
+ zone.addEventListener("click",e=>{
+   if(selected && e.target===zone){
+     zone.appendChild(selected);
+     selected.classList.remove("selected");selected=null;
+   }
+ });
+});
+
+document.querySelectorAll(".tier").forEach(tier=>{
+ tier.addEventListener("click",e=>{
+   if(selected && !e.target.classList.contains("song")){
+     tier.querySelector(".drop").appendChild(selected);
+     selected.classList.remove("selected");selected=null;
+   }
+ });
+});
+
+function filterSongs(){
+ const q=document.getElementById("search").value.toLowerCase();
+ document.querySelectorAll(".song").forEach(song=>{
+   song.style.display=song.dataset.name.toLowerCase().includes(q)?"":"none";
+ });
+}
+
+function resetAll(){
+ document.querySelectorAll(".drop").forEach(zone=>zone.innerHTML="");
+ songs.forEach(name=>pool.appendChild(makeSong(name)));
+ selected=null;dragged=null;
+ document.getElementById("search").value="";
+}
+</script>
+</body>
+</html>
