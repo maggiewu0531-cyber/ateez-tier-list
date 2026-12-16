@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ATEEZ TIER LIST</title>
+<title>ATEEZ TIER LIST ♡</title>
+
 <style>
 * {
   box-sizing: border-box;
@@ -17,241 +18,150 @@ body {
 }
 </style>
 </head>
+
 <body>
-<!DOCTYPE html>
-<html lang="zh-Hant">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ATEEZ TIER LIST</title>
+<header class="hero">
+  <div class="moon">☾</div>
+  <h1>ATEEZ</h1>
+  <p class="subtitle">MY ATEEZ SONG TIER LIST</p>
+  <p class="description">Arrange your favorite ATEEZ songs ♡</p>
+</header>
+
 <style>
-* {
-  box-sizing: border-box;
+.hero {
+  text-align: center;
+  padding: 45px 15px 30px;
 }
 
-body {
+.moon {
+  color: #b9a4d5;
+  font-size: 32px;
+}
+
+.hero h1 {
+  font-size: 42px;
+  letter-spacing: 8px;
+  color: #9880b8;
+  margin: 8px 0;
+}
+
+.subtitle {
+  font-size: 12px;
+  letter-spacing: 3px;
+  color: #a998bd;
+}
+
+.description {
+  font-size: 13px;
+  color: #a99bb5;
+}
+</style>
+<main class="tier-container">
+
+  <section class="tier">
+    <div class="tier-label ss">SS</div>
+    <div class="tier-content" data-tier="SS"></div>
+  </section>
+
+  <section class="tier">
+    <div class="tier-label s">S</div>
+    <div class="tier-content" data-tier="S"></div>
+  </section>
+
+  <section class="tier">
+    <div class="tier-label a">A</div>
+    <div class="tier-content" data-tier="A"></div>
+  </section>
+
+  <section class="tier">
+    <div class="tier-label b">B</div>
+    <div class="tier-content" data-tier="B"></div>
+  </section>
+
+  <section class="tier">
+    <div class="tier-label c">C</div>
+    <div class="tier-content" data-tier="C"></div>
+  </section>
+
+</main>
+
+<style>
+.tier-container {
+  max-width: 950px;
+  margin: 0 auto;
+  padding: 15px;
+}
+
+.tier {
+  display: flex;
+  min-height: 115px;
+  margin-bottom: 12px;
+  border: 1px solid #e9def2;
+  border-radius: 13px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.tier-label {
+  width: 75px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.tier-content {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 10px;
+  padding: 12px;
+}
+
+.ss { background: #c7b2df; color: white; }
+.s  { background: #d8c8e9; color: white; }
+.a  { background: #e5d9ef; color: #79638e; }
+.b  { background: #eee5f4; color: #79638e; }
+.c  { background: #f5edf8; color: #79638e; }
+</style>
+<style>
+.song-card {
+  width: 105px;
+  cursor: grab;
+  text-align: center;
+  color: #665575;
+  font-size: 12px;
+  user-select: none;
+}
+
+.song-card img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid #e8dcef;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.song-card p {
   margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f8f5fc;
-  color: #51465f;
-}
-</style>
-<main class="tier-container">
-
-  <section class="tier">
-    <div class="tier-label ss">SS</div>
-    <div class="tier-content" data-tier="SS"></div>
-  </section>
-
-  <section class="tier">
-    <div class="tier-label s">S</div>
-    <div class="tier-content" data-tier="S"></div>
-  </section>
-
-  <section class="tier">
-    <div class="tier-label a">A</div>
-    <div class="tier-content" data-tier="A"></div>
-  </section>
-
-  <section class="tier">
-    <div class="tier-label b">B</div>
-    <div class="tier-content" data-tier="B"></div>
-  </section>
-
-  <section class="tier">
-    <div class="tier-label c">C</div>
-    <div class="tier-content" data-tier="C"></div>
-  </section>
-
-</main>
-
-<style>
-.tier-container {
-  max-width: 950px;
-  margin: 0 auto;
-  padding: 15px;
+  line-height: 1.4;
 }
 
-.tier {
-  display: flex;
-  min-height: 115px;
-  margin-bottom: 12px;
-  border: 1px solid #e9def2;
-  border-radius: 13px;
-  overflow: hidden;
-  background: #fff;
-}
-
-.tier-label {
-  width: 75px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 22px;
-  font-weight: bold;
+.song-card:active {
+  cursor: grabbing;
 }
 
 .tier-content {
-  flex: 1;
-  display: flex;
-  flex-wrap: wrap;
-  align-content: flex-start;
-  gap: 10px;
-  padding: 12px;
-}
-
-.ss { background: #c7b2df; color: white; }
-.s  { background: #d8c8e9; color: white; }
-.a  { background: #e5d9ef; color: #79638e; }
-.b  { background: #eee5f4; color: #79638e; }
-.c  { background: #f5edf8; color: #79638e; }
-</style>
-</head>
-<body>
-<main class="tier-container">
-
-  <section class="tier">
-    <div class="tier-label ss">SS</div>
-    <div class="tier-content" data-tier="SS"></div>
-  </section>
-
-  <section class="tier">
-    <div class="tier-label s">S</div>
-    <div class="tier-content" data-tier="S"></div>
-  </section>
-
-  <section class="tier">
-    <div class="tier-label a">A</div>
-    <div class="tier-content" data-tier="A"></div>
-  </section>
-
-  <section class="tier">
-    <div class="tier-label b">B</div>
-    <div class="tier-content" data-tier="B"></div>
-  </section>
-
-  <section class="tier">
-    <div class="tier-label c">C</div>
-    <div class="tier-content" data-tier="C"></div>
-  </section>
-
-</main>
-
-<style>
-.tier-container {
-  max-width: 950px;
-  margin: 0 auto;
-  padding: 15px;
-}
-
-.tier {
-  display: flex;
   min-height: 115px;
-  margin-bottom: 12px;
-  border: 1px solid #e9def2;
-  border-radius: 13px;
-  overflow: hidden;
-  background: #fff;
 }
-
-.tier-label {
-  width: 75px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 22px;
-  font-weight: bold;
-}
-
-.tier-content {
-  flex: 1;
-  display: flex;
-  flex-wrap: wrap;
-  align-content: flex-start;
-  gap: 10px;
-  padding: 12px;
-}
-
-.ss { background: #c7b2df; color: white; }
-.s  { background: #d8c8e9; color: white; }
-.a  { background: #e5d9ef; color: #79638e; }
-.b  { background: #eee5f4; color: #79638e; }
-.c  { background: #f5edf8; color: #79638e; }
-</style>  
-<main class="tier-container">
-
-  <section class="tier">
-    <div class="tier-label ss">SS</div>
-    <div class="tier-content" data-tier="SS"></div>
-  </section>
-
-  <section class="tier">
-    <div class="tier-label s">S</div>
-    <div class="tier-content" data-tier="S"></div>
-  </section>
-
-  <section class="tier">
-    <div class="tier-label a">A</div>
-    <div class="tier-content" data-tier="A"></div>
-  </section>
-
-  <section class="tier">
-    <div class="tier-label b">B</div>
-    <div class="tier-content" data-tier="B"></div>
-  </section>
-
-  <section class="tier">
-    <div class="tier-label c">C</div>
-    <div class="tier-content" data-tier="C"></div>
-  </section>
-
-</main>
-
-<style>
-.tier-container {
-  max-width: 950px;
-  margin: 0 auto;
-  padding: 15px;
-}
-
-.tier {
-  display: flex;
-  min-height: 115px;
-  margin-bottom: 12px;
-  border: 1px solid #e9def2;
-  border-radius: 13px;
-  overflow: hidden;
-  background: #fff;
-}
-
-.tier-label {
-  width: 75px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 22px;
-  font-weight: bold;
-}
-
-.tier-content {
-  flex: 1;
-  display: flex;
-  flex-wrap: wrap;
-  align-content: flex-start;
-  gap: 10px;
-  padding: 12px;
-}
-
-.ss { background: #c7b2df; color: white; }
-.s  { background: #d8c8e9; color: white; }
-.a  { background: #e5d9ef; color: #79638e; }
-.b  { background: #eee5f4; color: #79638e; }
-.c  { background: #f5edf8; color: #79638e; }
 </style>
 <section class="song-library">
   <h2>♡ SONG COLLECTION ♡</h2>
   <p>Drag your favorite songs to the tiers</p>
-
   <div id="song-pool" class="song-pool"></div>
 </section>
 
@@ -290,54 +200,55 @@ body {
 let draggedSong = null;
 
 document.addEventListener("dragstart", function(e) {
-  if (e.target.closest(".song-card")) {
-    draggedSong = e.target.closest(".song-card");
+  const card = e.target.closest(".song-card");
+
+  if (card) {
+    draggedSong = card;
   }
 });
 
-document.querySelectorAll(".tier-content, #song-pool")
-.forEach(zone => {
+document.addEventListener("dragover", function(e) {
+  const zone = e.target.closest(".tier-content, #song-pool");
 
-  zone.addEventListener("dragover", function(e) {
+  if (zone) {
     e.preventDefault();
-  });
+  }
+});
 
-  zone.addEventListener("drop", function(e) {
+document.addEventListener("drop", function(e) {
+  const zone = e.target.closest(".tier-content, #song-pool");
+
+  if (zone && draggedSong) {
     e.preventDefault();
-
-    if (draggedSong) {
-      zone.appendChild(draggedSong);
-      draggedSong = null;
-    }
-  });
-
+    zone.appendChild(draggedSong);
+    draggedSong = null;
+  }
 });
 </script>
 <script>
-let draggedSong = null;
+const songs = [
+  { title: "Intro : Long Journey", album: "TREASURE EP.1 : All To Zero", cover: "" },
+  { title: "Pirate King", album: "TREASURE EP.1 : All To Zero", cover: "" },
+  { title: "Treasure", album: "TREASURE EP.1 : All To Zero", cover: "" },
+  { title: "Twilight", album: "TREASURE EP.1 : All To Zero", cover: "" },
+  { title: "Stay", album: "TREASURE EP.1 : All To Zero", cover: "" },
+  { title: "My Way", album: "TREASURE EP.1 : All To Zero", cover: "" }
+];
 
-document.addEventListener("dragstart", function(e) {
-  if (e.target.closest(".song-card")) {
-    draggedSong = e.target.closest(".song-card");
-  }
-});
+const songPool = document.getElementById("song-pool");
 
-document.querySelectorAll(".tier-content, #song-pool")
-.forEach(zone => {
+songs.forEach((song, index) => {
+  const card = document.createElement("div");
+  card.className = "song-card";
+  card.draggable = true;
 
-  zone.addEventListener("dragover", function(e) {
-    e.preventDefault();
-  });
+  card.innerHTML = `
+    <img src="${song.cover}" alt="${song.album}">
+    <p>${song.title}</p>
+  `;
 
-  zone.addEventListener("drop", function(e) {
-    e.preventDefault();
-
-    if (draggedSong) {
-      zone.appendChild(draggedSong);
-      draggedSong = null;
-    }
-  });
-
+  card.dataset.index = index;
+  songPool.appendChild(card);
 });
 </script>
 </body>
