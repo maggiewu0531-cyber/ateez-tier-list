@@ -2,328 +2,609 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ATEEZ TIER LIST</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ATEEZ ♡ Tier List</title>
 <style>
-*{box-sizing:border-box}
-body{
+:root {
+  --lavender:#eee8fa;
+  --purple:#9b83c5;
+  --deep:#76619f;
+  --pink:#f8eaf2;
+  --white:#fff;
+  --text:#625873;
+}
+* { box-sizing:border-box; }
+body {
   margin:0;
   padding:24px 14px 50px;
-  font-family:Arial,"Noto Sans TC",sans-serif;
-  background:#f8f5fc;
-  color:#51465f;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  background:linear-gradient(160deg,#f8f4ff,#fdf7fb);
+  color:var(--text);
 }
-header{text-align:center;margin:12px 0 26px}
-h1{
-  margin:0;
-  font-size:36px;
+header {
+  text-align:center;
+  padding:24px 10px 20px;
+}
+.logo {
+  font-size:12px;
   letter-spacing:5px;
-  color:#8d75ae;
+  color:#a996c9;
 }
-.subtitle{font-size:12px;letter-spacing:3px;color:#ad9abd;margin-top:8px}
-.panel{
-  max-width:950px;
-  margin:0 auto 18px;
-  padding:16px;
-  background:#fff;
-  border:1px solid #eee5f6;
-  border-radius:16px;
+h1 {
+  margin:10px 0 6px;
+  font-size:34px;
+  letter-spacing:5px;
+  color:var(--deep);
 }
-input{
-  width:100%;
-  padding:12px 14px;
-  border:1px solid #e4d8ef;
+.subtitle {
+  font-size:12px;
+  letter-spacing:2px;
+  color:#a99bbd;
+}
+main {
+  max-width:900px;
+  margin:0 auto;
+}
+.toolbar {
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  margin:18px 0;
+}
+input,button {
+  font:inherit;
+  border:1px solid #e5dced;
   border-radius:12px;
-  background:#fcfaff;
-  font-size:15px;
-  outline:none;
+  padding:11px 14px;
 }
-button{
-  border:0;
-  border-radius:10px;
-  padding:10px 14px;
-  background:#eee5f7;
-  color:#745b91;
-  font-size:13px;
+input {
+  flex:1;
+  min-width:180px;
+  background:white;
+  color:var(--text);
+}
+button {
+  background:white;
+  color:var(--deep);
   cursor:pointer;
 }
-.actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
-#tiers{max-width:950px;margin:auto}
-.tier{
-  display:flex;
-  min-height:100px;
-  margin-bottom:10px;
-  border:1px solid #e9dff1;
-  border-radius:13px;
-  overflow:hidden;
-  background:white;
+button:active { transform:scale(.97); }
+.tiers {
+  display:grid;
+  gap:10px;
 }
-.tier-name{
-  width:65px;
-  flex-shrink:0;
+.tier {
+  display:grid;
+  grid-template-columns:65px 1fr;
+  min-height:105px;
+  background:#ffffffc9;
+  border:1px solid #e8dff0;
+  border-radius:16px;
+  overflow:hidden;
+}
+.tier-label {
   display:flex;
   align-items:center;
   justify-content:center;
   font-size:21px;
-  font-weight:bold;
-  color:#705787;
-  background:#e9dff4;
+  font-weight:800;
+  color:#79659c;
+  background:#eee7f8;
 }
-.tier-items{
+.tier:nth-child(2) .tier-label {background:#f4e9f4;}
+.tier:nth-child(3) .tier-label {background:#f7edf3;}
+.tier:nth-child(4) .tier-label {background:#f5eff8;}
+.tier:nth-child(5) .tier-label {background:#f4f0f6;}
+.tier-content {
   display:flex;
-  flex:1;
   flex-wrap:wrap;
   align-content:flex-start;
   gap:8px;
   padding:10px;
-  min-width:0;
 }
-.song{
-  width:105px;
-  min-height:65px;
-  padding:9px 7px;
-  border:1px solid #eee5f4;
-  border-radius:10px;
-  background:#faf7fd;
-  font-size:12px;
-  text-align:center;
+.song {
   display:flex;
   align-items:center;
-  justify-content:center;
-  cursor:pointer;
-  overflow-wrap:anywhere;
+  gap:7px;
+  padding:6px 9px;
+  border:1px solid #eee5f2;
+  border-radius:10px;
+  background:white;
+  font-size:12px;
+  cursor:grab;
+  max-width:100%;
 }
-.song.selected{outline:2px solid #aa8bc8}
-.song small{display:block;color:#a391b4;margin-top:4px}
-#pool{
+.song img {
+  width:35px;
+  height:35px;
+  object-fit:cover;
+  border-radius:7px;
+  background:#eee8f5;
+}
+.song.selected {
+  outline:2px solid #a58acb;
+  background:#f5efff;
+}
+.pool {
+  margin-top:24px;
+  padding:16px;
+  border:1px solid #e8dff0;
+  border-radius:18px;
+  background:#ffffffc9;
+}
+.pool h2 {
+  margin:0 0 12px;
+  font-size:16px;
+  color:var(--deep);
+}
+#songPool {
   display:flex;
   flex-wrap:wrap;
   gap:8px;
-  min-height:80px;
+  min-height:70px;
 }
-.hint{text-align:center;color:#a394b3;font-size:12px;margin:15px}
-@media(max-width:480px){
-  body{padding:18px 9px 40px}
-  h1{font-size:30px}
-  .tier-name{width:53px;font-size:18px}
-  .song{width:calc(50% - 4px);min-height:58px}
+.hint {
+  margin:12px 0;
+  font-size:12px;
+  line-height:1.7;
+  color:#a194b0;
+}
+footer {
+  text-align:center;
+  margin-top:28px;
+  font-size:11px;
+  color:#b2a5bf;
+}
+@media(max-width:480px) {
+  body {padding:12px 9px 35px;}
+  h1 {font-size:29px;}
+  .tier {grid-template-columns:54px 1fr;}
+  .tier-label {font-size:18px;}
 }
 </style>
 </head>
 <body>
 <header>
+  <div class="logo">✦ A T I N Y ✦</div>
   <h1>ATEEZ</h1>
   <div class="subtitle">MY PERSONAL TIER LIST</div>
 </header>
-<div class="panel">
-  <input id="search" placeholder="搜尋 ATEEZ 歌曲名稱...">
-  <div class="actions">
-    <button id="share">分享排名</button>
-    <button id="reset">重設排名</button>
+<main>
+  <div class="toolbar">
+    <input id="search" type="search" placeholder="搜尋歌曲名稱 ♡">
+    <button id="saveBtn">儲存</button>
+    <button id="shareBtn">分享排名</button>
+    <button id="resetBtn">重設</button>
   </div>
-</div>
-<div id="tiers"></div>
-<div class="panel">
-  <h3>未排名歌曲</h3>
-  <div id="pool"></div>
-  <div class="hint">手機：先選歌曲，再選擇分級 ✧</div>
-</div>
+  <div class="tiers" id="tiers"></div>
+  <section class="pool">
+    <h2>♡ 尚未分級的歌曲</h2>
+    <div id="songPool"></div>
+    <p class="hint">手機：先點選歌曲，再點選想放入的等級。電腦：也可以拖曳歌曲。</p>
+  </section>
+  <footer>Made with ♡ for ATINY</footer>
+</main>
 <script>
 const songs = [
-["Intro : Long Journey","TREASURE EP.1"],
-["Pirate King","TREASURE EP.1"],
-["Treasure","TREASURE EP.1"],
-["Twilight","TREASURE EP.1"],
-["Stay","TREASURE EP.1"],
-["My Way","TREASURE EP.1"],
-["HALA HALA","TREASURE EP.2"],
-["Say My Name","TREASURE EP.2"],
-["Desire","TREASURE EP.2"],
-["Light","TREASURE EP.2"],
-["Promise","TREASURE EP.2"],
-["From","TREASURE EP.2"],
-["Utopia","TREASURE EP.3"],
-["Illusion","TREASURE EP.3"],
-["Crescent","TREASURE EP.3"],
-["Wave","TREASURE EP.3"],
-["Aurora","TREASURE EP.3"],
-["Dancing Like Butterfly Wings","TREASURE EP.3"],
-["Horizon","TREASURE EPILOGUE"],
-["Star 1117","TREASURE EPILOGUE"],
-["Precious","TREASURE EPILOGUE"],
-["Outro : Long Journey","TREASURE EPILOGUE"],
-["FEVER","ZERO : FEVER Part.1"],
-["THANXX","ZERO : FEVER Part.1"],
-["TO THE BEAT","ZERO : FEVER Part.1"],
-["INCEPTION","ZERO : FEVER Part.1"],
-["Good Lil Boy","ZERO : FEVER Part.1"],
-["One Day At A Time","ZERO : FEVER Part.1"],
-["Fireworks (I'm The One)","ZERO : FEVER Part.2"],
-["The Leaders","ZERO : FEVER Part.2"],
-["Time Of Love","ZERO : FEVER Part.2"],
-["Take Me Home","ZERO : FEVER Part.2"],
-["Celebrate","ZERO : FEVER Part.2"],
-["Eternal Sunshine","ZERO : FEVER Part.3"],
-["Feeling Like I Do","ZERO : FEVER Part.3"],
-["Deja Vu","ZERO : FEVER Part.3"],
-["ROCKY","ZERO : FEVER Part.3"],
-["All About You","ZERO : FEVER Part.3"],
-["Not Too Late","ZERO : FEVER Part.3"],
-["Turbulence","ZERO : FEVER EPILOGUE"],
-["Be With You","ZERO : FEVER EPILOGUE"],
-["The Letter","ZERO : FEVER EPILOGUE"],
-["Still Here","ZERO : FEVER EPILOGUE"],
-["Better","ZERO : FEVER EPILOGUE"],
-["The Real","ZERO : FEVER EPILOGUE"],
-["Cyberpunk","THE WORLD EP.1"],
-["Guerrilla","THE WORLD EP.1"],
-["Sector 1","THE WORLD EP.1"],
-["The Ring","THE WORLD EP.1"],
-["New World","THE WORLD EP.1"],
-["WDIG (Where Do I Go)","THE WORLD EP.1"],
-["DINERO","MINGI SOLO"]
-].map((s,i)=>({id:i,name:s[0],album:s[1]}));
+  // TREASURE EP.1 : All To Zero
+  ["Intro : Long Journey","TREASURE EP.1 : All To Zero"],
+  ["Pirate King","TREASURE EP.1 : All To Zero"],
+  ["Treasure","TREASURE EP.1 : All To Zero"],
+  ["Twilight","TREASURE EP.1 : All To Zero"],
+  ["Stay","TREASURE EP.1 : All To Zero"],
+  ["My Way","TREASURE EP.1 : All To Zero"],
 
-const levels = ["SS","S","A","B","C"];
-const KEY = "ateez-tier-list-v3";
-let ranking = {};
-let selected = null;
-let searchText = "";
-  function moveSong(id, level) {
-  ranking[id] = level;
-  selected = null;
-  save();
-  render();
-}
+  // TREASURE EP.2 : Zero To One
+  ["HALA HALA (Hearts Awakened, Live Alive)","TREASURE EP.2 : Zero To One"],
+  ["Say My Name","TREASURE EP.2 : Zero To One"],
+  ["Desire","TREASURE EP.2 : Zero To One"],
+  ["Light","TREASURE EP.2 : Zero To One"],
+  ["Promise","TREASURE EP.2 : Zero To One"],
+  ["From (CD Only)","TREASURE EP.2 : Zero To One"],
 
-function save() {
-  localStorage.setItem(KEY, JSON.stringify(ranking));
-}
+  // TREASURE EP.3 : One To All
+  ["Utopia","TREASURE EP.3 : One To All"],
+  ["Illusion","TREASURE EP.3 : One To All"],
+  ["Crescent","TREASURE EP.3 : One To All"],
+  ["Wave","TREASURE EP.3 : One To All"],
+  ["Aurora","TREASURE EP.3 : One To All"],
+  ["Dancing Like Butterfly Wings","TREASURE EP.3 : One To All"],
 
-function makeSong(song) {
-  return `<div class="song ${selected === song.id ? "selected" : ""}"
-    draggable="true" data-id="${song.id}">
-    ${song.name}<small>${song.album}</small>
-  </div>`;
+  // TREASURE EP.FIN : All To Action
+  ["End of the Beginning","TREASURE EP.FIN : All To Action"],
+  ["WONDERLAND","TREASURE EP.FIN : All To Action"],
+  ["Dazzling Light","TREASURE EP.FIN : All To Action"],
+  ["MIST","TREASURE EP.FIN : All To Action"],
+  ["Precious (Overture)","TREASURE EP.FIN : All To Action"],
+  ["WIN","TREASURE EP.FIN : All To Action"],
+  ["If Without You","TREASURE EP.FIN : All To Action"],
+  ["THANK U","TREASURE EP.FIN : All To Action"],
+  ["Sunrise","TREASURE EP.FIN : All To Action"],
+  ["WITH U","TREASURE EP.FIN : All To Action"],
+  ["Beginning of the End","TREASURE EP.FIN : All To Action"],
+
+  // TREASURE EPILOGUE : Action To Answer
+  ["Horizon","TREASURE EPILOGUE : Action To Answer"],
+  ["Star 1117","TREASURE EPILOGUE : Action To Answer"],
+  ["Precious","TREASURE EPILOGUE : Action To Answer"],
+  ["Answer","TREASURE EPILOGUE : Action To Answer"],
+  ["Outro : Long Journey","TREASURE EPILOGUE : Action To Answer"],
+
+  // ZERO : FEVER Part.1
+  ["Dear Diary : 2016.07.29","ZERO : FEVER Part.1"],
+  ["FEVER","ZERO : FEVER Part.1"],
+  ["THANXX","ZERO : FEVER Part.1"],
+  ["TO THE BEAT","ZERO : FEVER Part.1"],
+  ["INCEPTION","ZERO : FEVER Part.1"],
+  ["Good Lil Boy","ZERO : FEVER Part.1"],
+  ["One Day At A Time","ZERO : FEVER Part.1"],
+
+  // ZERO : FEVER Part.2
+  ["Fireworks (I'm The One)","ZERO : FEVER Part.2"],
+  ["The Leaders","ZERO : FEVER Part.2"],
+  ["Time Of Love","ZERO : FEVER Part.2"],
+  ["Take Me Home","ZERO : FEVER Part.2"],
+  ["Celebrate","ZERO : FEVER Part.2"],
+  ["Take Me Home (English Ver.)","ZERO : FEVER Part.2"],
+  ["I'm The One (HEAT-TOPPING Ver.)","ZERO : FEVER Part.2"],
+
+  // ZERO : FEVER Part.3
+  ["Eternal Sunshine","ZERO : FEVER Part.3"],
+  ["Feeling Like I Do","ZERO : FEVER Part.3"],
+  ["Deja Vu","ZERO : FEVER Part.3"],
+  ["ROCKY","ZERO : FEVER Part.3"],
+  ["All About You","ZERO : FEVER Part.3"],
+  ["Not Too Late","ZERO : FEVER Part.3"],
+
+  // ZERO : FEVER EPILOGUE
+  ["Turbulence","ZERO : FEVER EPILOGUE"],
+  ["Be With You","ZERO : FEVER EPILOGUE"],
+  ["The Letter","ZERO : FEVER EPILOGUE"],
+  ["Still Here (Korean Ver.)","ZERO : FEVER EPILOGUE"],
+  ["Better (Korean Ver.)","ZERO : FEVER EPILOGUE"],
+  ["The Real (흥:興 Ver.)","ZERO : FEVER EPILOGUE"],
+  ["WAVE (Overture)","ZERO : FEVER EPILOGUE"],
+  ["WONDERLAND (Symphony No.9)","ZERO : FEVER EPILOGUE"],
+  ["Answer (Ode to Joy) (Feat. LA POEM)","ZERO : FEVER EPILOGUE"],
+  ["Outro : Over the Horizon","ZERO : FEVER EPILOGUE"],
+
+  // THE WORLD EP.1 : MOVEMENT
+  ["PROPAGANDA","THE WORLD EP.1 : MOVEMENT"],
+  ["Sector 1","THE WORLD EP.1 : MOVEMENT"],
+  ["Cyberpunk","THE WORLD EP.1 : MOVEMENT"],
+  ["Guerrilla","THE WORLD EP.1 : MOVEMENT"],
+  ["The Ring","THE WORLD EP.1 : MOVEMENT"],
+  ["WDIG (Where Do I Go)","THE WORLD EP.1 : MOVEMENT"],
+  ["New World","THE WORLD EP.1 : MOVEMENT"]
+];
+  songs.push(
+  // THE WORLD EP.PARADIGM
+  ["Intro : Siren","THE WORLD EP.PARADIGM"],
+  ["Paradigm","THE WORLD EP.PARADIGM"],
+  ["Cyberpunk (Japanese Ver.)","THE WORLD EP.PARADIGM"],
+  ["Guerrilla (Flag Ver.)","THE WORLD EP.PARADIGM"],
+  ["New World (Japanese Ver.)","THE WORLD EP.PARADIGM"],
+  ["Outro : Liberty","THE WORLD EP.PARADIGM"],
+
+  // SPIN OFF : FROM THE WITNESS
+  ["HALAZIA","SPIN OFF : FROM THE WITNESS"],
+  ["WIN (June One Remix)","SPIN OFF : FROM THE WITNESS"],
+  ["I'm The One (Eden-ary Remix)","SPIN OFF : FROM THE WITNESS"],
+  ["Take Me Home (IDIOTAPE Remix)","SPIN OFF : FROM THE WITNESS"],
+  ["Outro : Blue Bird","SPIN OFF : FROM THE WITNESS"],
+
+  // THE WORLD EP.2 : OUTLAW
+  ["This World","THE WORLD EP.2 : OUTLAW"],
+  ["Dune","THE WORLD EP.2 : OUTLAW"],
+  ["BOUNCY (K-HOT CHILLI PEPPERS)","THE WORLD EP.2 : OUTLAW"],
+  ["DJANGO","THE WORLD EP.2 : OUTLAW"],
+  ["Wake Up","THE WORLD EP.2 : OUTLAW"],
+  ["Outlaw","THE WORLD EP.2 : OUTLAW"],
+
+  // THE WORLD EP.FIN : WILL
+  ["WE KNOW","THE WORLD EP.FIN : WILL"],
+  ["Emergency","THE WORLD EP.FIN : WILL"],
+  ["Crazy Form","THE WORLD EP.FIN : WILL"],
+  ["ARRIBA","THE WORLD EP.FIN : WILL"],
+  ["Silver Light","THE WORLD EP.FIN : WILL"],
+  ["Crescent Part.2","THE WORLD EP.FIN : WILL"],
+  ["Dreamy Day","THE WORLD EP.FIN : WILL"],
+  ["MATZ","THE WORLD EP.FIN : WILL"],
+  ["IT's You","THE WORLD EP.FIN : WILL"],
+  ["Youth","THE WORLD EP.FIN : WILL"],
+  ["Everything","THE WORLD EP.FIN : WILL"],
+  ["FIN : WILL","THE WORLD EP.FIN : WILL"],
+
+  // GOLDEN HOUR : Part.1
+  ["Golden Hour","GOLDEN HOUR : Part.1"],
+  ["Blind","GOLDEN HOUR : Part.1"],
+  ["WORK","GOLDEN HOUR : Part.1"],
+  ["Empty Box","GOLDEN HOUR : Part.1"],
+  ["Shaboom","GOLDEN HOUR : Part.1"],
+  ["Siren","GOLDEN HOUR : Part.1"],
+
+  // GOLDEN HOUR : Part.2
+  ["DEEP DIVE","GOLDEN HOUR : Part.2"],
+  ["Scene 1 : Value","GOLDEN HOUR : Part.2"],
+  ["Ice On My Teeth","GOLDEN HOUR : Part.2"],
+  ["Man on Fire","GOLDEN HOUR : Part.2"],
+  ["Selfish Waltz","GOLDEN HOUR : Part.2"],
+  ["Enough","GOLDEN HOUR : Part.2"]
+);
+songs.push(
+  // TREASURE EP.EXTRA : Shift The Map
+  ["Hearts Awakened, Live Alive (Expression Revisited)","TREASURE EP.EXTRA : Shift The Map"],
+  ["HALA HALA (Traditional Treatment Mix)","TREASURE EP.EXTRA : Shift The Map"],
+  ["Pirate King (Overload Mix)","TREASURE EP.EXTRA : Shift The Map"],
+  ["Treasure (Smoothing Harmonies Mix)","TREASURE EP.EXTRA : Shift The Map"],
+  ["Utopia (Japanese Ver.)","TREASURE EP.EXTRA : Shift The Map"],
+  ["Say My Name (Flavor of Latin)","TREASURE EP.EXTRA : Shift The Map"],
+  ["Illusion (Chillin' with Buddy Mix)","TREASURE EP.EXTRA : Shift The Map"],
+  ["Wave (Ollounder's Bold Dynamics Mix)","TREASURE EP.EXTRA : Shift The Map"],
+  ["Aurora (Japanese Ver.)","TREASURE EP.EXTRA : Shift The Map"],
+  ["Twilight (Classic Buddy Mix)","TREASURE EP.EXTRA : Shift The Map"],
+  ["Promise (Notation from Senor Juwon Park)","TREASURE EP.EXTRA : Shift The Map"],
+
+  // TREASURE EP. Map To Answer
+  ["Declaration","TREASURE EP. Map To Answer"],
+  ["Answer (Japanese Ver.)","TREASURE EP. Map To Answer"],
+
+  // Into the A to Z
+  ["Pirate King (Japanese Ver.)","Into the A to Z"],
+  ["Say My Name (Japanese Ver.)","Into the A to Z"],
+  ["Utopia (Japanese Ver.)","Into the A to Z"],
+  ["Aurora (Japanese Ver.)","Into the A to Z"],
+  ["WONDERLAND (Japanese Ver.)","Into the A to Z"],
+  ["Answer (Japanese Ver.)","Into the A to Z"],
+  ["Better","Into the A to Z"],
+  ["THANXX (Japanese Ver.)","Into the A to Z"],
+  ["INCEPTION (Japanese Ver.)","Into the A to Z"],
+  ["Still Here","Into the A to Z"],
+
+  // BEYOND : ZERO
+  ["INTRO [BEYOND : ZERO]","BEYOND : ZERO"],
+  ["Deja Vu (Japanese Ver.)","BEYOND : ZERO"],
+  ["ROCKY (Boxers Ver.)","BEYOND : ZERO"],
+  ["The King","BEYOND : ZERO"],
+  ["Turbulence (Japanese Ver.)","BEYOND : ZERO"],
+  ["Take Me Home (Japanese Ver.)","BEYOND : ZERO"],
+  ["Fireworks (Japanese Ver.)","BEYOND : ZERO"],
+
+  // Japanese singles
+  ["Dreamers","Dreamers"],
+  ["DIAMOND","Limitless"],
+  ["Limitless","Limitless"],
+  ["NOT OKAY","NOT OKAY"],
+  ["Days","NOT OKAY"],
+  ["Birthday","Birthday"],
+  ["Royal","Birthday"],
+  ["Forevermore","Birthday"],
+
+  // Collaborations
+  ["Hush-Hush (BE:FIRST X ATEEZ)","Hush-Hush"],
+  ["Let's Get Together","Let's Get Together"],
+  ["WORK Pt.2 (ATEEZ X Don Diablo)","WORK Pt.2"]
+);
+songs.push(
+  // 2024 合作曲
+  ["WORK Pt.3","WORK Pt.3 - ATEEZ X Eden-ary"],
+  ["WORK Pt.4","WORK Pt.4 - ATEEZ X G-Eazy"],
+  ["Hush-Hush (☆Taku Takahashi Remix)","Hush-Hush"],
+  ["Hush-Hush (Instrumental)","Hush-Hush"],
+
+  // GOLDEN HOUR : Part.2 相關版本
+  ["Ice On My Teeth (Festa Remix 1)","Ice On My Teeth (Festa Remixes)"],
+  ["Ice On My Teeth (Festa Remix 2)","Ice On My Teeth (Festa Remixes)"],
+  ["Ice On My Teeth (Festa Remix 3)","Ice On My Teeth (Festa Remixes)"],
+  ["Ice On My Teeth (Festa Remix 4)","Ice On My Teeth (Festa Remixes)"],
+  ["Ice On My Teeth (English Ver.)","GOLDEN HOUR : Part.2"],
+
+  // 2025 合作與單曲
+  ["SMB","SMB - Odetari & ATEEZ"],
+  ["Can't Get You Out of My Head","KPOPPED"],
+  ["Mi Gente","KPOPPED"],
+  ["From (2018)","From (2018)"],
+  ["From (2022) (EDM Remix Ver.)","From (2018)"],
+  ["Choose","Choose"],
+  ["Waiting for You","Waiting for You (Original Soundtrack from Last Summer)"],
+  ["Waiting for You (Instrumental)","Waiting for You (Original Soundtrack from Last Summer)"],
+
+  // GOLDEN HOUR : Part.3
+  ["Lemon Drop","GOLDEN HOUR : Part.3"],
+  ["Masterpiece","GOLDEN HOUR : Part.3"],
+  ["Now This House Ain't a Home","GOLDEN HOUR : Part.3"],
+  ["Castle","GOLDEN HOUR : Part.3"],
+  ["Bridge: The Edge of Reality","GOLDEN HOUR : Part.3"],
+
+  // GOLDEN HOUR : Part.3 'In Your Fantasy Edition'
+  ["In Your Fantasy","GOLDEN HOUR : Part.3 'In Your Fantasy Edition'"],
+  ["NO1 (Hongjoong Solo)","GOLDEN HOUR : Part.3 'In Your Fantasy Edition'"],
+  ["Skin (Seonghwa Solo)","GOLDEN HOUR : Part.3 'In Your Fantasy Edition'"],
+  ["Slide to Me (Yunho Solo)","GOLDEN HOUR : Part.3 'In Your Fantasy Edition'"],
+  ["Legacy (Yeosang Solo)","GOLDEN HOUR : Part.3 'In Your Fantasy Edition'"],
+  ["Creep (San Solo)","GOLDEN HOUR : Part.3 'In Your Fantasy Edition'"],
+  ["Roar (Mingi Solo)","GOLDEN HOUR : Part.3 'In Your Fantasy Edition'"],
+  ["Sagittarius (Wooyoung Solo)","GOLDEN HOUR : Part.3 'In Your Fantasy Edition'"],
+  ["To Be Your Light (Jongho Solo)","GOLDEN HOUR : Part.3 'In Your Fantasy Edition'"],
+  ["In Your Fantasy (Korean Ver.)","GOLDEN HOUR : Part.3 'In Your Fantasy Edition'"],
+  ["Lemon Drop (Remix)","Lemon Drop (Remix)"],
+  ["In Your Fantasy (Remix)","In Your Fantasy (Remix)"],
+
+  // 2026 GOLDEN HOUR : Part.4
+  ["Ghost","GOLDEN HOUR : Part.4"],
+  ["Adrenaline","GOLDEN HOUR : Part.4"],
+  ["NASA","GOLDEN HOUR : Part.4"],
+  ["On The Road","GOLDEN HOUR : Part.4"],
+  ["Adrenaline (NO1 Ver.)","Adrenaline (Remix)"],
+  ["Adrenaline (Speed Up Ver.)","Adrenaline (Remix)"],
+  ["Adrenaline (Speed Down Ver.)","Adrenaline (Remix)"],
+
+  // GOLDEN HOUR : Part.5
+  ["BAD","GOLDEN HOUR : Part.5"],
+  ["MAMACITA","GOLDEN HOUR : Part.5"],
+  ["TOXIN","GOLDEN HOUR : Part.5"],
+  ["Fallin'","GOLDEN HOUR : Part.5"],
+  ["Body","GOLDEN HOUR : Part.5"],
+  ["BAD (Speed Up Ver.)","BAD (Remix)"],
+  ["BAD (Speed Down Ver.)","BAD (Remix)"],
+  ["BAD (LEEZ Ver.)","BAD (Remix)"],
+  ["BAD (Ollounder Ver.)","BAD (Remix)"],
+  ["BAD (Steve Aoki Ver.)","BAD (Steve Aoki Ver.)"],
+  ["BAD (James Carter Ver.)","BAD (James Carter Ver.)"],
+  ["BAD (Ofenbach Ver.)","BAD (Ofenbach Ver.)"],
+  ["BAD (Japanese Ver.)","BAD (Japanese Ver.)"],
+
+  // 2026 Drip
+  ["Drip","Drip"],
+
+  // GOLDEN HOUR : Part.6
+  ["ANEMIA","GOLDEN HOUR : Part.6"],
+  ["UP","GOLDEN HOUR : Part.6"],
+  ["FAITH","GOLDEN HOUR : Part.6"],
+  ["Hollow Victory","GOLDEN HOUR : Part.6"],
+  ["UP (Remix 1)","UP (Remix)"],
+  ["UP (Remix 2)","UP (Remix)"],
+  ["UP (Remix 3)","UP (Remix)"],
+  ["Drip (IÖN Ver.)","Drip (Remix)"],
+
+  // Mingi Solo
+  ["DINERO","Mingi Solo"]
+);
+const tierNames = ["SS", "S", "A", "B", "C"];
+let ranking = JSON.parse(localStorage.getItem("ateezRanking") || "{}");
+let selectedSong = null;
+
+const tiersEl = document.getElementById("tiers");
+const poolEl = document.getElementById("songPool");
+const searchEl = document.getElementById("search");
+
+function makeSong(song, index) {
+  const el = document.createElement("div");
+  el.className = "song";
+  el.draggable = true;
+  el.dataset.index = index;
+
+  const cover = document.createElement("img");
+  cover.alt = "";
+  cover.src = "https://placehold.co/70x70/eee8fa/8b78ae?text=ATEEZ";
+  el.appendChild(cover);
+
+  const name = document.createElement("span");
+  name.textContent = song[0];
+  el.appendChild(name);
+
+  if (selectedSong === index) el.classList.add("selected");
+
+  el.addEventListener("click", () => {
+    if (selectedSong === null) {
+      selectedSong = index;
+      render();
+    } else if (selectedSong === index) {
+      selectedSong = null;
+      render();
+    } else {
+      selectedSong = index;
+      render();
+    }
+  });
+
+  el.addEventListener("dragstart", e => {
+    e.dataTransfer.setData("text/plain", index);
+  });
+
+  return el;
 }
 
 function render() {
-  const query = searchText.toLowerCase();
-  const visible = songs.filter(s =>
-    (s.name + " " + s.album).toLowerCase().includes(query)
-  );
+  tiersEl.innerHTML = "";
+  poolEl.innerHTML = "";
 
-  document.getElementById("tiers").innerHTML = levels.map(level => `
-    <div class="tier" data-level="${level}">
-      <div class="tier-name" data-level="${level}">${level}</div>
-      <div class="tier-items">
-        ${visible.filter(s => ranking[s.id] === level).map(makeSong).join("")}
-      </div>
-    </div>
-  `).join("");
+  const query = searchEl.value.trim().toLowerCase();
 
-  document.getElementById("pool").innerHTML =
-    visible.filter(s => !ranking[s.id]).map(makeSong).join("");
+  tierNames.forEach(tier => {
+    const row = document.createElement("div");
+    row.className = "tier";
+
+    const label = document.createElement("div");
+    label.className = "tier-label";
+    label.textContent = tier;
+
+    const content = document.createElement("div");
+    content.className = "tier-content";
+
+    songs.forEach((song, index) => {
+      if (ranking[index] !== tier) return;
+      if (query && !song.join(" ").toLowerCase().includes(query)) return;
+      content.appendChild(makeSong(song, index));
+    });
+
+    row.append(label, content);
+    addDrop(row, tier);
+    tiersEl.appendChild(row);
+  });
+
+  songs.forEach((song, index) => {
+    if (ranking[index]) return;
+    if (query && !song.join(" ").toLowerCase().includes(query)) return;
+    poolEl.appendChild(makeSong(song, index));
+  });
+
+  addDrop(poolEl, null);
 }
 
-document.getElementById("search").addEventListener("input", e => {
-  searchText = e.target.value;
+function addDrop(element, tier) {
+  element.addEventListener("dragover", e => e.preventDefault());
+  element.addEventListener("drop", e => {
+    e.preventDefault();
+    const index = Number(e.dataTransfer.getData("text/plain"));
+    if (tier) ranking[index] = tier;
+    else delete ranking[index];
+    selectedSong = null;
+    render();
+  });
+
+  element.addEventListener("click", e => {
+    if (selectedSong === null) return;
+    if (e.target.closest(".song")) return;
+
+    if (tier) ranking[selectedSong] = tier;
+    else delete ranking[selectedSong];
+
+    selectedSong = null;
+    render();
+  });
+}
+
+document.getElementById("saveBtn").addEventListener("click", () => {
+  localStorage.setItem("ateezRanking", JSON.stringify(ranking));
+  alert("排名已儲存 ♡");
+});
+
+document.getElementById("shareBtn").addEventListener("click", async () => {
+  const result = tierNames.map(tier => {
+    const names = songs
+      .filter((song, index) => ranking[index] === tier)
+      .map(song => song[0]);
+    return tier + "：\n" + (names.join("、") || "尚無歌曲");
+  }).join("\n\n");
+
+  try {
+    await navigator.clipboard.writeText("ATEEZ MY TIER LIST\n\n" + result);
+    alert("排名已複製，可以分享囉 ♡");
+  } catch {
+    prompt("複製以下排名：", result);
+  }
+});
+
+document.getElementById("resetBtn").addEventListener("click", () => {
+  if (!confirm("確定要清除所有分級嗎？")) return;
+  ranking = {};
+  selectedSong = null;
+  localStorage.removeItem("ateezRanking");
   render();
 });
 
-document.getElementById("tiers").addEventListener("click", e => {
-  const song = e.target.closest(".song");
-  if (song) {
-    selected = Number(song.dataset.id);
-    render();
-    return;
-  }
-
-  const level = e.target.closest(".tier-name");
-  if (level && selected !== null) {
-    moveSong(selected, level.dataset.level);
-  }
-});
-
-document.getElementById("pool").addEventListener("click", e => {
-  const song = e.target.closest(".song");
-  if (song) {
-    selected = Number(song.dataset.id);
-    render();
-  }
-});
-
-document.addEventListener("dragstart", e => {
-  const song = e.target.closest(".song");
-  if (song) {
-    e.dataTransfer.setData("text/plain", song.dataset.id);
-  }
-});
-
-document.getElementById("tiers").addEventListener("dragover", e => {
-  if (e.target.closest(".tier")) e.preventDefault();
-});
-
-document.getElementById("tiers").addEventListener("drop", e => {
-  const tier = e.target.closest(".tier");
-  if (!tier) return;
-  e.preventDefault();
-  const id = Number(e.dataTransfer.getData("text/plain"));
-  if (Number.isInteger(id)) moveSong(id, tier.dataset.level);
-});
-
-document.getElementById("pool").addEventListener("dragover", e => {
-  if (e.target.closest("#pool")) e.preventDefault();
-});
-
-document.getElementById("pool").addEventListener("drop", e => {
-  e.preventDefault();
-  const id = Number(e.dataTransfer.getData("text/plain"));
-  if (Number.isInteger(id)) {
-    delete ranking[id];
-    selected = null;
-    save();
-    render();
-  }
-});
-  document.getElementById("reset").addEventListener("click", () => {
-  if (confirm("確定要清空所有歌曲排名嗎？")) {
-    ranking = {};
-    selected = null;
-    save();
-    render();
-  }
-});
-
-document.getElementById("share").addEventListener("click", async () => {
-  const result = levels.map(level => {
-    const names = songs
-      .filter(s => ranking[s.id] === level)
-      .map(s => s.name);
-    return level + "：" + (names.join("、") || "尚無歌曲");
-  }).join("\n");
-
-  const content = "ATEEZ MY TIER LIST\n\n" + result;
-
-  if (navigator.share) {
-    try {
-      await navigator.share({title:"ATEEZ Tier List",text:content});
-    } catch (e) {}
-  } else {
-    try {
-      await navigator.clipboard.writeText(content);
-      alert("排名已複製！");
-    } catch (e) {
-      prompt("請複製以下排名：",content);
-    }
-  }
-});
-
-try {
-  ranking = JSON.parse(localStorage.getItem(KEY) || "{}");
-} catch (e) {
-  ranking = {};
-}
+searchEl.addEventListener("input", render);
 
 render();
 </script>
