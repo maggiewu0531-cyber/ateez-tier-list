@@ -16,25 +16,6 @@ body {
   background: #f8f5fc;
   color: #51465f;
 }
-.preview-button {
-  background: #e9ddff;
-  color: #75549e;
-  border: 1px solid #d8c5f5;
-  border-radius: 20px;
-  padding: 6px 12px;
-  font-size: 13px;
-  cursor: pointer;
-  margin-top: 8px;
-}
-
-.preview-button:hover {
-  background: #d9c5fa;
-}
-
-.preview-button:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
 </style>
 </head>
 <body>
@@ -332,48 +313,12 @@ document.addEventListener("drop", function(e) {
 </script>
 <script>
 const songs = [
- {
-    title: "Intro : Long Journey",
-    album: "TREASURE EP.1 : All To Zero",
-    cover: "",
-    youtubeId: "eXubmzAgA10",
-    previewStart: null
-  },
-  {
-    title: "Pirate King",
-    album: "TREASURE EP.1 : All To Zero",
-    cover: "",
-    youtubeId: "RqJ1rH9M5G0",
-    previewStart: null
-  },
-  {
-    title: "Treasure",
-    album: "TREASURE EP.1 : All To Zero",
-    cover: "",
-    youtubeId: "tLV83ndOwz4",
-    previewStart: null
-  },
-  {
-    title: "Twilight",
-    album: "TREASURE EP.1 : All To Zero",
-    cover: "",
-    youtubeId: "t6MQo7Gusy8",
-    previewStart: null
-  },
-  {
-    title: "Stay",
-    album: "TREASURE EP.1 : All To Zero",
-    cover: "",
-    youtubeId: "tHiiKK21nlc",
-    previewStart: null
-  },
-  {
-    title: "My Way",
-    album: "TREASURE EP.1 : All To Zero",
-    cover: "",
-    youtubeId: "zfFgd8DCS_I",
-    previewStart: null
-  },
+  { title: "Intro : Long Journey", album: "TREASURE EP.1 : All To Zero", cover: "" },
+  { title: "Pirate King", album: "TREASURE EP.1 : All To Zero", cover: "" },
+  { title: "Treasure", album: "TREASURE EP.1 : All To Zero", cover: "" },
+  { title: "Twilight", album: "TREASURE EP.1 : All To Zero", cover: "" },
+  { title: "Stay", album: "TREASURE EP.1 : All To Zero", cover: "" },
+  { title: "My Way", album: "TREASURE EP.1 : All To Zero", cover: "" },
   { title: "HALA HALA (Hearts Awakened, Live Alive)", album: "TREASURE EP.2 : Zero To One", cover: "" },
   { title: "Say My Name", album: "TREASURE EP.2 : Zero To One", cover: "" },
   { title: "Desire", album: "TREASURE EP.2 : Zero To One", cover: "" },
@@ -769,12 +714,9 @@ card.addEventListener("click", () => {
       songCard.dataset.index = index;
 
 songCard.innerHTML = `
-        <img src="${albumCovers[song.album] || song.cover}" alt="${song.album}">
-        <p>${song.title}</p>
-        <button class="preview-button" onclick="playSongPreview('${song.youtubeId}', ${song.previewStart ?? 0})">
-          ▶ 試聽 15 秒
-        </button>
-      `;
+  <img src="${albumCovers[song.album] || song.cover}" alt="${song.album}">
+  <p>${song.title}</p>
+`;
       area.appendChild(songCard);
     }
   });
@@ -795,56 +737,5 @@ card.innerHTML = `
   songPool.appendChild(card);
 });
 </script>
-<div id="youtubePreview" style="position:fixed;left:-9999px;top:-9999px;width:200px;height:200px;"></div>
-<script>
-let previewPlayer = null;
-let previewTimer = null;
-
-function onYouTubeIframeAPIReady() {
-  previewPlayer = new YT.Player("youtubePreview", {
-    height: "200",
-    width: "200",
-    playerVars: {
-      playsinline: 1
-    },
-    events: {
-      onStateChange: function(event) {
-        if (event.data === YT.PlayerState.PLAYING) {
-          clearTimeout(previewTimer);
-
-          previewTimer = setTimeout(function() {
-            previewPlayer.pauseVideo();
-          }, 15000);
-        }
-      }
-    }
-  });
-}
-function playSongPreview(videoId, startTime) {
-  if (!previewPlayer || !videoId) return;
-
-  clearTimeout(previewTimer);
-
-  previewPlayer.stopVideo();
-
-  previewPlayer.loadVideoById({
-    videoId: videoId,
-    startSeconds: startTime || 0
-  });
-}
-function playSongPreview(videoId, startTime) {
-  if (!previewPlayer || !videoId) return;
-
-  clearTimeout(previewTimer);
-
-  previewPlayer.stopVideo();
-
-  previewPlayer.loadVideoById({
-    videoId: videoId,
-    startSeconds: startTime || 0
-  });
-}
-</script>
-<script src="https://www.youtube.com/iframe_api"></script>
 </body>
 </html>
