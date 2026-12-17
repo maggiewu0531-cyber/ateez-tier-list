@@ -18,8 +18,20 @@ body {
 }
 </style>
 </head>
-
 <body>
+<section class="album-library" id="albumLibrary">
+  <h2>ATEEZ ALBUM COLLECTION</h2>
+  <p>選擇一張專輯，開始排列你喜歡的歌曲 ♡</p>
+  <div class="album-grid" id="albumGrid"></div>
+</section>
+
+<section class="album-songs" id="albumSongs">
+  <button class="album-back" onclick="backToAlbums()">
+    ← 返回專輯列表
+  </button>
+  <h2 id="selectedAlbumTitle"></h2>
+  <div class="song-pool" id="selectedAlbumSongs"></div>
+</section>
 <header class="hero">
   <div class="moon">☾</div>
   <h1>ATEEZ</h1>
@@ -195,6 +207,80 @@ body {
   border: 1px solid #e9def2;
   border-radius: 15px;
 }
+/* 專輯封面牆 */
+.album-library {
+  max-width: 950px;
+  margin: 30px auto;
+  padding: 20px;
+  text-align: center;
+}
+
+.album-library h2 {
+  color: #9880b8;
+  letter-spacing: 3px;
+  font-size: 20px;
+}
+
+.album-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.album-card {
+  border: 1px solid #e9def2;
+  border-radius: 13px;
+  padding: 9px;
+  background: white;
+  cursor: pointer;
+  color: #665575;
+  font-size: 12px;
+}
+
+.album-card img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 9px;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.album-card p {
+  margin: 0;
+  line-height: 1.4;
+}
+
+.album-card:active {
+  transform: scale(0.97);
+}
+
+.album-songs {
+  display: none;
+  max-width: 950px;
+  margin: 25px auto;
+  padding: 20px;
+  text-align: center;
+}
+
+.album-songs.active {
+  display: block;
+}
+
+.album-back {
+  border: 1px solid #d9c9e9;
+  background: white;
+  color: #8b75a8;
+  border-radius: 20px;
+  padding: 9px 18px;
+  margin-bottom: 15px;
+}
+
+@media (max-width: 420px) {
+  .album-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 </style>
 <script>
 let draggedSong = null;
@@ -460,7 +546,16 @@ const songs = [
   { title: "Doomsday", album: "Doomsday (MARVEL Rivals OST)", cover: "" },
   { title: "Doomsday (Instrumental)", album: "Doomsday (MARVEL Rivals OST)", cover: "" }
 ];
+const albumCovers = {
+  "GOLDEN HOUR : Part.5":
+    "https://lineimg.omusic.com.tw/img/album/7987081.jpg?v=20260725112759",
 
+  "GOLDEN HOUR : Part.6":
+    "https://lineimg.omusic.com.tw/img/album/8128323.jpg?v=20261114010024",
+
+  "Royal":
+    "https://lineimg.omusic.com.tw/img/album/7530767.jpg?v=20240903231421"
+};
 const songPool = document.getElementById("song-pool");
 
 songs.forEach((song, index) => {
@@ -468,8 +563,8 @@ songs.forEach((song, index) => {
   card.className = "song-card";
   card.draggable = true;
 
-  card.innerHTML = `
-    <img src="${song.cover}" alt="${song.album}">
+card.innerHTML = `
+    <img src="${albumCovers[song.album] || song.cover}" alt="${song.album}">
     <p>${song.title}</p>
   `;
 
