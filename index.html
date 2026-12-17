@@ -768,13 +768,13 @@ card.addEventListener("click", () => {
       songCard.draggable = true;
       songCard.dataset.index = index;
 
-      card.innerHTML = `
-    <img src="${albumCovers[song.album] || song.cover}" alt="${song.album}">
-    <p>${song.title}</p>
-    <button class="preview-button" onclick="playSongPreview('${song.youtubeId}', ${song.previewStart ?? 0})">
-      ▶ 試聽 15 秒
-    </button>
-  `;
+songCard.innerHTML = `
+        <img src="${albumCovers[song.album] || song.cover}" alt="${song.album}">
+        <p>${song.title}</p>
+        <button class="preview-button" onclick="playSongPreview('${song.youtubeId}', ${song.previewStart ?? 0})">
+          ▶ 試聽 15 秒
+        </button>
+      `;
       area.appendChild(songCard);
     }
   });
