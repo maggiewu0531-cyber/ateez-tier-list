@@ -557,7 +557,46 @@ const albumCovers = {
     "https://lineimg.omusic.com.tw/img/album/7530767.jpg?v=20240903231421"
 };
 const songPool = document.getElementById("song-pool");
+function backToAlbums() {
+  document.getElementById("albumSongs").classList.remove("active");
+  document.getElementById("albumLibrary").style.display = "block";
+}
+const albumGrid = document.getElementById("albumGrid");
+const albumNames = [...new Set(songs.map(song => song.album))];
+albumNames.forEach(album => {
+  const card = document.createElement("div");
+  card.className = "album-card";
 
+  card.innerHTML = `
+    <img src="${albumCovers[album] || ''}" alt="${album}">
+    <p>${album}</p>
+  `;
+card.addEventListener("click", () => {
+  document.getElementById("albumLibrary").style.display = "none";
+  document.getElementById("albumSongs").classList.add("active");
+  document.getElementById("selectedAlbumTitle").textContent = album;
+
+  const area = document.getElementById("selectedAlbumSongs");
+  area.innerHTML = "";
+
+  songs.forEach((song, index) => {
+    if (song.album === album) {
+      const songCard = document.createElement("div");
+      songCard.className = "song-card";
+      songCard.draggable = true;
+      songCard.dataset.index = index;
+
+      songCard.innerHTML = `
+        <img src="${albumCovers[album] || song.cover}" alt="${album}">
+        <p>${song.title}</p>
+      `;
+
+      area.appendChild(songCard);
+    }
+  });
+});
+  albumGrid.appendChild(card);
+});
 songs.forEach((song, index) => {
   const card = document.createElement("div");
   card.className = "song-card";
